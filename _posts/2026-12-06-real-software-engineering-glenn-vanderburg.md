@@ -1,43 +1,33 @@
 ---
 layout: post
-title: "Simple Rules from Glenn Vanderburg's Real Software Engineering Talk"
+title: "Simple Code Rules from Glenn Vanderburg's Real Software Engineering Talk"
 categories: development
 tags: software-engineering, Glenn Vanderburg, agile, talks
 ---
 
-I watched [Glenn Vanderburg's "Real Software Engineering" talk](https://www.youtube.com/watch?v=IxkEOrOV4iU) recently and wanted to write down the key points while they were fresh in my mind. It's a talk he originally gave as the opening keynote at Lone Star Ruby Conference 2010, and his central message is: the "software engineering" we were taught doesn't work, because its authors misunderstood two things — software and engineering.
+I watched [Glenn Vanderburg's "Real Software Engineering" talk](https://www.youtube.com/watch?v=IxkEOrOV4iU) recently — it's a talk he originally gave as the opening keynote at Lone Star Ruby Conference 2010. His central message is that the "software engineering" we were taught doesn't work, because its authors misunderstood two things: software and engineering.
 
-The talk isn't literally a list of coding rules, but it does land on a handful of simple principles that are worth keeping in your head as a developer, especially early in your career. Here they are as I heard them.
+What I took away as the practical core of the talk, the part I want to keep in my head as I code, is a small set of simple rules and principles for keeping code understandable and maintainable. I'm writing them down here so I don't forget them.
 
-## 1. Engineering is what works
+## Two Rules
 
-Vanderburg's capsule definition of engineering, independent of any discipline, is:
+**R1: Short Methods.** Keep methods short. A long method is doing too much, hides its intent, and is hard to test or reuse.
 
-> The set of practices and techniques that have been determined to work reliably through experience.
+**R2: Few Methods per Class.** Keep the number of methods per class small. A class with too many methods is collecting responsibilities that belong elsewhere.
 
-In every other field, "engineering" is reserved for methods that work. In software, we spent decades calling things "engineering" that didn't reliably control costs or produce quality software. That's the problem he sets out to fix.
+## Three Principles
 
-## 2. Test as you design, not after
+**P1: Do One Thing.** Each method, and each class, should do one thing. If you have to use "and" to describe what something does, it's a candidate for splitting.
 
-He digs out the proceedings of the first NATO Software Engineering Conference (Garmisch, 1968), where Alan Perlis summarized the three things everyone agreed on. The first: a software system is best designed if testing is interlaced with the designing, instead of being done after it. Vanderburg points out this is essentially unit testing, mocking, and iterative development — worked out in 1968.
+**P2: DRY.** Don't Repeat Yourself. Every piece of knowledge in a system should have a single, unambiguous representation. Duplication is a risk: when the rules change, copies drift apart.
 
-For a junior developer: don't write a pile of code and then think about testing. Write the tests alongside the design.
+**P3: Uniform Level of Abstraction.** All the code in a method should operate at one level of abstraction. When a method mixes high-level intent with low-level detail, readers have to keep switching gears, and the method is probably doing more than one thing.
 
-## 3. Iterate until the model becomes the system
+## Why These Matter
 
-Perlis's third point: through successive repetitions of interlaced testing and design, the model ultimately becomes the software system itself, with the simulation controlling where you go next. Start with something simple that stands in for the real thing, and replace it piece by piece with deeper, more detailed modules until there's nothing left to replace.
+These rules and principles reinforce each other. A method that does one thing (P1) is usually short (R1), stays at one level of abstraction (P3), and is small enough that duplication becomes obvious and worth removing (P2). Apply them at class level and you get classes with a handful of focused methods (R2).
 
-## 4. Beware solutions that are simple, neat, and wrong
-
-He quotes H. L. Mencken:
-
-> For every complex problem there is a solution that is simple, neat, and wrong.
-
-His example is waterfall. Winston Royce's 1970 paper never actually recommended waterfall — it described it and called it "risky and invites failure", but a diagram on page two got skimmed, quoted, and turned into an industry standard for decades. People like simple solutions, hear terms, and map them onto things they already think they understand. When a process or pattern seems obviously right and simple, be suspicious.
-
-## 5. Use empirical process control, not defined process control
-
-Later "software engineering" inherited waterfall's attachment to the defined process model — every piece of work completely understood in advance, the process started and run to completion with the same results every time. But software development is complex and incompletely understood, so it needs empirical process control: frequent inspection and adaptation. This is exactly what disciplined Agile methods do, which is why Vanderburg argues that Agile, far from being "anti-engineering", is actually the best of engineering principles applied to software.
+They also line up with Vanderburg's capsule definition of engineering in the talk: the set of practices and techniques that have been determined to work reliably through experience. These are working-programmer rules — simple, practical, and proven — which is exactly the kind of engineering he argues software needs, especially for those of us early in our careers.
 
 ## Links
 
