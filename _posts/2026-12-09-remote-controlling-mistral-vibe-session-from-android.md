@@ -13,27 +13,10 @@ I like agentic coding from my phone, but [remote agents in Le Chat](/development
 - **[Herdr Mobile](https://play.google.com/store/apps/details?id=dev.herdr.mobile)** - the free Android app. It connects over SSH straight to my server and projects the Sessions, Spaces, Tabs and Agents of the remote herdr session onto the phone. Not a terminal with a skin on it - an interface rebuilt for a small screen. No account, and the terminals never pass through anyone else's servers.
 - **[vibe-herdr](https://github.com/TheElysium/vibe-herdr)** - a Vibe plugin that makes the session report its state to herdr. Without it herdr sees the pane as a plain terminal; with it every pane is marked working, blocked or idle.
 
-## Setup on the server
-
-```
-curl -fsSL https://herdr.dev/install.sh | sh
-herdr    # start it where the work lives
-vibe     # inside a herdr pane
-```
-
-Then the plugin:
-
-```
-git clone https://github.com/TheElysium/vibe-herdr "${VIBE_HOME:-$HOME/.vibe}/plugins/vibe-herdr"
-```
-
-Restart Vibe, then ask the agent to run the bundled setup skill (`vibe-herdr:setup`). It is idempotent - re-run it any time to repair or refresh. It installs the Herdr program entry so panes running Vibe show the Mistral logo instead of the generic robot, and it wires up the hooks that report state.
-
-On the phone, install Herdr Mobile from the Play Store and point it at the server over SSH. The app probes the remote environment first and, once you confirm, walks you through installing anything missing.
 
 ## What it's like day to day
 
-1. Start a Vibe session on the server inside herdr and kick off a task - usually "fix issue #NNN" with the GitHub link pasted in.
+1. Start a Vibe session on the server inside herdr and kick off a task
 2. Walk away. The session keeps running whether my laptop is open or not.
 3. Check the phone. Every agent pane is marked working, blocked or idle, so I never hunt for the stuck one.
 4. When Vibe stops and needs an answer, herdr says so. I open the real terminal and answer: type, paste a screenshot or talk.
